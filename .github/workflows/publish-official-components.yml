@@ -3,7 +3,13 @@ name: Publish official component assets
 on:
   push:
     tags:
-      - 'v*'
+      - 'components-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: ExtenDown version to publish
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,14 +21,16 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Validate component assets
+        env:
+          COMPONENT_VERSION: ${{ inputs.version }}
         shell: bash
         run: |
-          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-            echo "Ignoring non-application tag $GITHUB_REF_NAME"
-            exit 0
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            version="$COMPONENT_VERSION"
+          else
+            version="${GITHUB_REF_NAME#components-v}"
           fi
-
-          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           files=("components/$version"/*.gz)
           if [[ ! -d "components/$version" || ! -f "${files[0]}" ]]; then
             echo "Missing generated component assets for $version"
@@ -32,14 +40,24 @@ jobs:
       - name: Create component release
         env:
           GH_TOKEN: ${{ github.token }}
+          COMPONENT_VERSION: ${{ inputs.version }}
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            exit 0
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            version="$COMPONENT_VERSION"
+          else
+            version="${GITHUB_REF_NAME#components-v}"
           fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          assets=(components/"$version"/*.gz)
 
-          gh release create "$GITHUB_REF_NAME" components/"$version"/*.gz \
-            --verify-tag \
-            --title "ExtenDown $version official components" \
-            --notes "Optional assets generated for ExtenDown $version. The application verifies every asset with SHA-256 before installation."
+          release="v$version"
+          if gh release view "$release" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$release" "${assets[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$release" "${assets[@]}" \
+              --verify-tag \
+              --title "ExtenDown $version official components" \
+              --notes "Optional assets generated for ExtenDown $version. The application verifies every asset with SHA-256 before installation." \
+              --repo "$GITHUB_REPOSITORY"
+          fi
