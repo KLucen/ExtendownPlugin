@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "org.example.aurora",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "kind": "theme",
+  "entry": "theme.json",
+  "contributes": ["theme:aurora"],
+  "permissions": [],
+  "dependencies": {}
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "org.example.markdown-tools",
+      "name": "Markdown 文本工具",
+      "version": "1.0.0",
+      "description": "统计字符数，提出补充文末换行的变更。",
+      "tag": "plugins-v1",
+      "filename": "markdown-tools.edplugin",
+      "sha256": "f247d70e88ed24cd0b34dbaf5f5d92cf9bb793645f68efcbe9f6a66187dbc11e",
+      "kind": "command"
+    },
+    {
+      "id": "org.example.aurora",
+      "name": "Aurora",
+      "version": "1.0.0",
+      "description": "浅绿色界面与阅读配色。",
+      "tag": "plugins-v1",
+      "filename": "aurora.edplugin",
+      "sha256": "6070638d92fb187f6178994f680069f8547836e2ec8c32e66136fc2971103a3c",
+      "kind": "theme"
+    }
+  ]
+}
