@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "org.example.markdown-tools",
   "name": "Markdown 文本工具",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "hostApi": "^1.0.0",
   "kind": "command",
   "entry": "plugin.js",
@@ -10,6 +10,10 @@
     "org.example.markdown-tools.statistics",
     "org.example.markdown-tools.final-newline"
   ],
+  "commandLabels": {
+    "org.example.markdown-tools.statistics": "统计字符",
+    "org.example.markdown-tools.final-newline": "补充文末换行"
+  },
   "permissions": [
     "document.read",
     "document.transform"

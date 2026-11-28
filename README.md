@@ -6,7 +6,7 @@
 
 | 插件 | 功能 | 源码 |
 | --- | --- | --- |
-| Markdown 文本工具 | 统计字符数，提出补充文末换行的变更 | [命令示例](examples/plugin-markdown-tools) |
+| Markdown 文本工具 1.0.1 | 「统计字符」「补充文末换行」两个命令 | [命令示例](examples/plugin-markdown-tools) |
 | Aurora | 浅绿色界面与阅读配色 | [主题示例](examples/theme-aurora) |
 
 应用读取 `main` 分支的 [catalog.json](catalog.json)，通过其中的标签和文件名下载对应 Release 附件。每项登记稳定的插件 ID、版本号、类型和附件 SHA-256。发布新版时上传经验证的 `.edplugin`，再更新对应目录条目。

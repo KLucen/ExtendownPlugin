@@ -4,11 +4,11 @@
     {
       "id": "org.example.markdown-tools",
       "name": "Markdown 文本工具",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "统计字符数，提出补充文末换行的变更。",
-      "tag": "plugins-v1",
-      "filename": "markdown-tools.edplugin",
-      "sha256": "f247d70e88ed24cd0b34dbaf5f5d92cf9bb793645f68efcbe9f6a66187dbc11e",
+      "tag": "plugins-v1.1",
+      "filename": "markdown-tools-1.0.1.edplugin",
+      "sha256": "9de47420aad87400903515aa7770e20b3cdaf2a75e993e850c3f4ce050161849",
       "kind": "command"
     },
     {
