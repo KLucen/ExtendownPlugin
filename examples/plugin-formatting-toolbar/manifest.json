@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "org.klucen.formatting-toolbar",
+  "name": "正文格式工具栏",
+  "version": "1.0.1",
+  "hostApi": "^1.1.0",
+  "kind": "command",
+  "entry": "plugin.js",
+  "contributes": [],
+  "formattingToolbar": [
+    "format.bold",
+    "format.italic",
+    "format.underline",
+    "format.strike",
+    "format.highlight",
+    "format.inline-code",
+    "format.link"
+  ],
+  "permissions": [],
+  "dependencies": {}
+}

@@ -6,13 +6,14 @@
 
 | 插件 | 功能 | 源码 |
 | --- | --- | --- |
+| 正文格式工具栏 1.0.1 | 选中文字后显示横向格式工具栏。高亮使用 `==文本==` 语法 | [格式工具栏](examples/plugin-formatting-toolbar) |
 | Markdown 文本工具 1.0.1 | 「统计字符」「补充文末换行」两个命令 | [命令示例](examples/plugin-markdown-tools) |
 | Aurora | 浅绿色界面与阅读配色 | [主题示例](examples/theme-aurora) |
 
-应用读取 `main` 分支的 [catalog.json](catalog.json)，通过其中的标签和文件名下载对应 Release 附件。每项登记稳定的插件 ID、版本号、类型和附件 SHA-256。发布新版时上传经验证的 `.edplugin`，再更新对应目录条目。
+应用读取 `main` 分支的 [catalog.json](catalog.json)，通过其中的标签和文件名下载对应 Release 附件。每项登记稳定的插件 ID、版本号、类型和附件 SHA-256。运行 `scripts/package-plugin.ps1` 会生成 `.edplugin`，并输出 SHA-256 与 catalog 记录。将精确生成的附件上传到对应 GitHub Release，再登记输出的 catalog 记录。运行 `scripts/package-plugin.ps1 -Verify` 校验本地附件、包内清单和 catalog 中登记的 SHA-256。
 
-命令插件的入口为 `plugin.js`，主题的入口为 `theme.json`。两类都需要 `manifest.json`。命令插件按插件清单申请文档权限，安装后由用户启用。示例源自 ExtenDown 主仓库，沿用原项目的授权状态。[命令插件开发与打包](https://github.com/KLucen/ExtenDown/blob/main/docs/PLUGIN-DEVELOPMENT.zh-CN.md) · [主题格式](https://github.com/KLucen/ExtenDown/blob/main/docs/TAURI-GUIDE.zh-CN.md#主题包)
+命令插件的入口为 `plugin.js`，主题的入口为 `theme.json`。两类都需要 `manifest.json`。命令插件按插件清单申请文档权限，安装后由用户启用。`formattingToolbar` 可声明宿主允许的正文格式操作，并且不需要文档权限。[命令插件开发与打包](https://github.com/KLucen/ExtenDown/blob/main/docs/PLUGIN-DEVELOPMENT.zh-CN.md) · [主题格式](https://github.com/KLucen/ExtenDown/blob/main/docs/TAURI-GUIDE.zh-CN.md#主题包)
 
 ## 官方组件
 
-主仓库维护官方组件的实现及原生应用。这里的 `v<应用版本>` Release 存放相同版本的 Windows 可选组件资源，例如数学公式、Mermaid 和 PDF 导出。组件资源与当版安装包由 ExtenDown 的同一次构建生成，应用按内置清单检查资源的 SHA-256。[ExtenDown 主仓库](https://github.com/KLucen/ExtenDown)
+主仓库维护官方组件的实现及原生应用。这里的 `v<应用版本>` Release 存放相同版本的 Windows 可选组件资源，例如 HTML 内容渲染、HTML/PDF/PNG/JPG 导出、额外代码语言、专注视图和 Midnight 主题。数学公式与 Mermaid 随核心应用提供。组件资源与当版安装包由 ExtenDown 的同一次构建生成，应用按内置清单检查资源的 SHA-256。[ExtenDown 主仓库](https://github.com/KLucen/ExtenDown)

@@ -12,6 +12,16 @@
       "kind": "command"
     },
     {
+      "id": "org.klucen.formatting-toolbar",
+      "name": "正文格式工具栏",
+      "version": "1.0.1",
+      "description": "选中文字后显示正文格式工具栏，提供粗体、斜体、下划线、删除线、==高亮==、行内代码和链接。",
+      "tag": "plugins-v1.2",
+      "filename": "formatting-toolbar-1.0.1.edplugin",
+      "sha256": "036fe630ad038d929fc8ce625fd957395c1887dd89e670d451c96a4caa6fe3aa",
+      "kind": "command"
+    },
+    {
       "id": "org.example.aurora",
       "name": "Aurora",
       "version": "1.0.0",
