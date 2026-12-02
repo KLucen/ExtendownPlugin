@@ -1,7 +1,7 @@
 ﻿param(
   [switch]$Verify,
   [string]$ReleaseTag,
-  [ValidateSet('formatting-toolbar', 'github-markdown')]
+  [ValidateSet('formatting-toolbar', 'github-markdown', 'whale-study')]
   [string]$Plugin = 'formatting-toolbar'
 )
 
@@ -30,6 +30,17 @@ $package = switch ($Plugin) {
       Description = 'GitHub 风格浅色主题，适合中英文 Markdown 混排，提供系统无衬线字体和清晰的链接、代码与表格配色。'
     }
   }
+  'whale-study' {
+    @{
+      Directory = 'examples/theme-whale-study'
+      Id = 'org.klucen.whale-study'
+      Kind = 'theme'
+      Entry = 'theme.json'
+      ReleaseTag = 'plugins-v1.4'
+      Description = '鲸蓝浅色主题，右下角的鲸尾角色会跟随当前窗口内的鼠标。需要 ExtenDown 0.1.16 或更新版本。'
+      Assets = @('mascot.json', 'mascot.webp')
+    }
+  }
 }
 if (-not $PSBoundParameters.ContainsKey('ReleaseTag')) {
   $ReleaseTag = $package.ReleaseTag
@@ -38,6 +49,7 @@ $pluginDirectory = Join-Path $repository $package.Directory
 $manifestPath = Join-Path $pluginDirectory 'manifest.json'
 $manifest = [System.IO.File]::ReadAllText($manifestPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 $sourceFiles = @('manifest.json', $package.Entry)
+if ($package.Assets) { $sourceFiles += $package.Assets }
 
 if ($manifest.schemaVersion -ne 1 -or $manifest.kind -ne $package.Kind -or
     $manifest.entry -ne $package.Entry -or $manifest.id -ne $package.Id -or
@@ -200,6 +212,16 @@ if ($Verify) {
     if ($packedSource -cne [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8)) {
       throw 'The packaged plugin source does not match the example source.'
     }
+    foreach ($name in $package.Assets) {
+      $stream = $archive.GetEntry($name).Open()
+      try {
+        $packedHash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash
+        $sourceHash = (Get-FileHash -LiteralPath (Join-Path $pluginDirectory $name) -Algorithm SHA256).Hash
+        if ($packedHash -cne $sourceHash) { throw "The packaged asset $name does not match its source." }
+      } finally {
+        $stream.Dispose()
+      }
+    }
   } finally {
     $archive.Dispose()
   }
@@ -210,6 +232,7 @@ if ($Verify) {
 
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $archivePath) | Out-Null
 Write-PluginArchive $archivePath $sourceFiles
+if ((Get-Item -LiteralPath $archivePath).Length -gt 512KB) { throw 'The plugin archive exceeds 512 KiB.' }
 $hash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
 $newEntry = [ordered]@{
   id = $manifest.id

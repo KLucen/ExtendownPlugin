@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "org.klucen.whale-study",
+      "name": "鲸蓝 · 书房",
+      "version": "1.0.0",
+      "description": "鲸蓝浅色主题，右下角的鲸尾角色会跟随当前窗口内的鼠标。需要 ExtenDown 0.1.16 或更新版本。",
+      "tag": "plugins-v1.4",
+      "filename": "whale-study-1.0.0.edplugin",
+      "sha256": "c2d01aa47d75cfedc2eeb39b5228412051090e64da8eda118cad33e1e8ad4df9",
+      "kind": "theme"
+    },
+    {
       "id": "org.klucen.github-markdown",
       "name": "GitHub 风格",
       "version": "1.0.0",

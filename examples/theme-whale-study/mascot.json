@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "width": 626,
+  "height": 682,
+  "atlasWidth": 1024,
+  "atlasHeight": 438,
+  "headPivot": [
+    301,
+    321
+  ],
+  "layers": [
+    {
+      "id": "body",
+      "source": [
+        2,
+        2,
+        542,
+        378
+      ],
+      "position": [
+        49,
+        283
+      ]
+    },
+    {
+      "id": "face",
+      "source": [
+        548,
+        2,
+        430,
+        319
+      ],
+      "position": [
+        83,
+        13
+      ]
+    },
+    {
+      "id": "eye-left",
+      "source": [
+        2,
+        384,
+        62,
+        52
+      ],
+      "position": [
+        221,
+        235
+      ]
+    },
+    {
+      "id": "eye-right",
+      "source": [
+        68,
+        384,
+        62,
+        52
+      ],
+      "position": [
+        319,
+        235
+      ]
+    },
+    {
+      "id": "pupil-left",
+      "source": [
+        134,
+        384,
+        62,
+        52
+      ],
+      "position": [
+        221,
+        235
+      ]
+    },
+    {
+      "id": "pupil-right",
+      "source": [
+        200,
+        384,
+        62,
+        52
+      ],
+      "position": [
+        319,
+        235
+      ]
+    },
+    {
+      "id": "blink-left",
+      "source": [
+        266,
+        384,
+        62,
+        52
+      ],
+      "position": [
+        221,
+        235
+      ]
+    },
+    {
+      "id": "blink-right",
+      "source": [
+        332,
+        384,
+        62,
+        52
+      ],
+      "position": [
+        319,
+        235
+      ]
+    }
+  ]
+}

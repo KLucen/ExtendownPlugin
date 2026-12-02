@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "tokens": {
+    "surface": "#f9fbff",
+    "text": "#182744",
+    "mutedText": "#475a78",
+    "accent": "#2457a6",
+    "border": "#dce6f7",
+    "codeSurface": "#f0f4ff",
+    "fontFamily": "system-ui, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "readingWidth": "71ch"
+  }
+}

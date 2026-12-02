@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "org.klucen.whale-study",
+  "name": "鲸蓝 · 书房",
+  "version": "1.0.0",
+  "hostApi": "^1.2.0",
+  "kind": "theme",
+  "entry": "theme.json",
+  "contributes": ["theme:whale-study"],
+  "permissions": [],
+  "dependencies": {}
+}
