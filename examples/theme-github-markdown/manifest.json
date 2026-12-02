@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "org.klucen.github-markdown",
+  "name": "GitHub 风格",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "kind": "theme",
+  "entry": "theme.json",
+  "contributes": ["theme:github-markdown"],
+  "permissions": [],
+  "dependencies": {}
+}

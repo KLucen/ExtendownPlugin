@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "org.klucen.github-markdown",
+      "name": "GitHub 风格",
+      "version": "1.0.0",
+      "description": "GitHub 风格浅色主题，适合中英文 Markdown 混排，提供系统无衬线字体和清晰的链接、代码与表格配色。",
+      "tag": "plugins-v1.3",
+      "filename": "github-markdown-1.0.0.edplugin",
+      "sha256": "e9fb879800ef1b52dda325ed1d43b357c966b1a0d4684da1aa24aa784be77ae9",
+      "kind": "theme"
+    },
+    {
       "id": "org.example.markdown-tools",
       "name": "Markdown 文本工具",
       "version": "1.0.1",

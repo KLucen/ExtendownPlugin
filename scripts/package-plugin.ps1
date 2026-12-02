@@ -1,40 +1,69 @@
 ﻿param(
   [switch]$Verify,
-  [string]$ReleaseTag = 'plugins-v1.2'
+  [string]$ReleaseTag,
+  [ValidateSet('formatting-toolbar', 'github-markdown')]
+  [string]$Plugin = 'formatting-toolbar'
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repository = Split-Path -Parent $PSScriptRoot
-$pluginDirectory = Join-Path $repository 'examples/plugin-formatting-toolbar'
+$package = switch ($Plugin) {
+  'formatting-toolbar' {
+    @{
+      Directory = 'examples/plugin-formatting-toolbar'
+      Id = 'org.klucen.formatting-toolbar'
+      Kind = 'command'
+      Entry = 'plugin.js'
+      ReleaseTag = 'plugins-v1.2'
+      Description = '选中文字后显示正文格式工具栏，提供粗体、斜体、下划线、删除线、==高亮==、行内代码和链接。'
+    }
+  }
+  'github-markdown' {
+    @{
+      Directory = 'examples/theme-github-markdown'
+      Id = 'org.klucen.github-markdown'
+      Kind = 'theme'
+      Entry = 'theme.json'
+      ReleaseTag = 'plugins-v1.3'
+      Description = 'GitHub 风格浅色主题，适合中英文 Markdown 混排，提供系统无衬线字体和清晰的链接、代码与表格配色。'
+    }
+  }
+}
+if (-not $PSBoundParameters.ContainsKey('ReleaseTag')) {
+  $ReleaseTag = $package.ReleaseTag
+}
+$pluginDirectory = Join-Path $repository $package.Directory
 $manifestPath = Join-Path $pluginDirectory 'manifest.json'
-$sourcePath = Join-Path $pluginDirectory 'plugin.js'
 $manifest = [System.IO.File]::ReadAllText($manifestPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+$sourceFiles = @('manifest.json', $package.Entry)
 
-if ($manifest.schemaVersion -ne 1 -or $manifest.kind -ne 'command' -or
-    $manifest.entry -ne 'plugin.js' -or $manifest.id -ne 'org.klucen.formatting-toolbar' -or
+if ($manifest.schemaVersion -ne 1 -or $manifest.kind -ne $package.Kind -or
+    $manifest.entry -ne $package.Entry -or $manifest.id -ne $package.Id -or
     $manifest.version -notmatch '^\d+\.\d+\.\d+$') {
-  throw 'Formatting toolbar manifest is not a supported command plugin.'
+  throw "Invalid manifest for $Plugin."
 }
 
-$allowedActions = @(
-  'format.bold', 'format.italic', 'format.underline', 'format.strike',
-  'format.highlight', 'format.inline-code', 'format.link'
-)
-if ($manifest.formattingToolbar.Count -eq 0 -or
-    @($manifest.formattingToolbar | Where-Object { $_ -notin $allowedActions }).Count -gt 0 -or
-    @($manifest.formattingToolbar | Select-Object -Unique).Count -ne $manifest.formattingToolbar.Count -or
-    $manifest.permissions.Count -ne 0) {
-  throw 'Formatting toolbar contains unsupported actions, duplicates, or permissions.'
+if ($Plugin -eq 'formatting-toolbar') {
+  $allowedActions = @(
+    'format.bold', 'format.italic', 'format.underline', 'format.strike',
+    'format.highlight', 'format.inline-code', 'format.link'
+  )
+  if ($manifest.formattingToolbar.Count -eq 0 -or
+      @($manifest.formattingToolbar | Where-Object { $_ -notin $allowedActions }).Count -gt 0 -or
+      @($manifest.formattingToolbar | Select-Object -Unique).Count -ne $manifest.formattingToolbar.Count -or
+      $manifest.permissions.Count -ne 0) {
+    throw 'Formatting toolbar contains unsupported actions, duplicates, or permissions.'
+  }
 }
 
-$filename = 'formatting-toolbar-' + $manifest.version + '.edplugin'
+$filename = "$Plugin-$($manifest.version).edplugin"
 $archivePath = Join-Path (Join-Path $repository 'dist') $filename
 $catalogPath = Join-Path $repository 'catalog.json'
 $catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 $catalogEntry = @($catalog.plugins | Where-Object id -eq $manifest.id)
-$description = '选中文字后显示正文格式工具栏，提供粗体、斜体、下划线、删除线、==高亮==、行内代码和链接。'
+$description = $package.Description
 
 function Get-PluginCrc32([byte[]]$Bytes) {
   [uint64]$crc = 4294967295
@@ -123,19 +152,19 @@ if ($Verify) {
       $catalogEntry[0].tag -ne $ReleaseTag -or $catalogEntry[0].filename -ne $filename -or
       $catalogEntry[0].description -ne $description -or $catalogEntry[0].kind -ne $manifest.kind -or
       -not (Test-Path -LiteralPath $archivePath -PathType Leaf)) {
-    throw 'The formatting toolbar package and catalog entry do not match.'
+    throw "The $Plugin package and catalog entry do not match."
   }
 
   $hash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
   if ($hash -ne $catalogEntry[0].sha256) {
-    throw 'The formatting toolbar package SHA-256 does not match catalog.json.'
+    throw "The $Plugin package SHA-256 does not match catalog.json."
   }
 
   $archive = [System.IO.Compression.ZipFile]::OpenRead($archivePath)
   try {
     $entryNames = @($archive.Entries | ForEach-Object FullName | Sort-Object)
-    if ($entryNames.Count -ne 2 -or $entryNames[0] -ne 'manifest.json' -or $entryNames[1] -ne 'plugin.js') {
-      throw 'The formatting toolbar package must contain only manifest.json and plugin.js.'
+    if ($entryNames.Count -ne $sourceFiles.Count -or (Compare-Object $sourceFiles $entryNames)) {
+      throw "Unexpected files in the $Plugin package."
     }
 
     $stream = $archive.GetEntry('manifest.json').Open()
@@ -155,7 +184,7 @@ if ($Verify) {
       throw 'The packed manifest does not match the example source.'
     }
 
-    $stream = $archive.GetEntry('plugin.js').Open()
+    $stream = $archive.GetEntry($package.Entry).Open()
     try {
       $reader = [System.IO.StreamReader]::new($stream, [System.Text.Encoding]::UTF8, $true)
       try {
@@ -167,6 +196,7 @@ if ($Verify) {
       $stream.Dispose()
     }
 
+    $sourcePath = Join-Path $pluginDirectory $package.Entry
     if ($packedSource -cne [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8)) {
       throw 'The packaged plugin source does not match the example source.'
     }
@@ -179,7 +209,7 @@ if ($Verify) {
 }
 
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $archivePath) | Out-Null
-Write-PluginArchive $archivePath @('manifest.json', 'plugin.js')
+Write-PluginArchive $archivePath $sourceFiles
 $hash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
 $newEntry = [ordered]@{
   id = $manifest.id
