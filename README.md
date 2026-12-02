@@ -6,7 +6,7 @@
 
 | 插件 | 功能 | 源码 |
 | --- | --- | --- |
-| 鲸蓝 · 书房 1.0.0 | 鲸蓝浅色主题和可跟随窗口内鼠标的鲸尾角色，支持静态或关闭。需要 ExtenDown 0.1.16 或更新版本 | [主题源码](examples/theme-whale-study) |
+| 鲸蓝 · 书房 1.0.0 | 鲸蓝浅色主题和可跟随窗口内鼠标的鲸尾角色，支持静态或关闭 | [主题源码](examples/theme-whale-study) |
 | GitHub 风格 1.0.0 | GitHub 风格的浅色阅读主题，使用适合中英文混排的无衬线字体及 ExtenDown 的 GFM 预览 | [主题源码](examples/theme-github-markdown) |
 | 正文格式工具栏 1.0.1 | 选中文字后显示横向格式工具栏。高亮使用 `==文本==` 语法 | [格式工具栏](examples/plugin-formatting-toolbar) |
 | Markdown 文本工具 1.0.1 | 「统计字符」「补充文末换行」两个命令 | [命令示例](examples/plugin-markdown-tools) |

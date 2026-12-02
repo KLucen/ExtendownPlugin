@@ -37,7 +37,7 @@ $package = switch ($Plugin) {
       Kind = 'theme'
       Entry = 'theme.json'
       ReleaseTag = 'plugins-v1.4'
-      Description = '鲸蓝浅色主题，右下角的鲸尾角色会跟随当前窗口内的鼠标。需要 ExtenDown 0.1.16 或更新版本。'
+      Description = '鲸蓝浅色主题，右下角的鲸尾角色会跟随当前窗口内的鼠标，支持静态显示或关闭。'
       Assets = @('mascot.json', 'mascot.webp')
     }
   }
